@@ -17,4 +17,6 @@ public interface IIncidenciaService
     Task<IncidenciaRespuestaDto?> CambiarEstadoAsync(
         int incidenciaId,
         ActualizarEstadoIncidenciaDto dto);
+
+        Task<IEnumerable<HistorialIncidenciaRespuestaDto>> ObtenerHistorialAsync(int incidenciaId);
 }

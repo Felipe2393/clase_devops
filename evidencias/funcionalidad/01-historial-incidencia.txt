@@ -1,0 +1,7 @@
+        Codigo         |              Titulo               | EstadoAnterior | EstadoNuevo |                     Comentario                     |         FechaRegistro         
+-----------------------+-----------------------------------+----------------+-------------+----------------------------------------------------+-------------------------------
+ INC-20261203042149695 | Prueba de registro desde el panel | Asignado       | En proceso  |                                                    | 2026-12-03 04:34:44.710555+00
+ INC-20261203042149695 | Prueba de registro desde el panel | En proceso     | Resuelto    | Incidencia atendida por el tecnico responsable.    | 2026-12-03 04:35:33.432818+00
+ INC-20261203042149695 | Prueba de registro desde el panel | Resuelto       | Cerrado     | Cierre confirmado; solución aplicada y verificada. | 2026-12-03 04:36:06.929962+00
+(3 rows)
+

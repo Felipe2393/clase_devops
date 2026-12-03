@@ -218,6 +218,32 @@ public class IncidenciaService : IIncidenciaService
         return MapearIncidencia(incidenciaActualizada);
     }
 
+    public async Task<IEnumerable<HistorialIncidenciaRespuestaDto>> ObtenerHistorialAsync(
+    int incidenciaId)
+{
+    if (incidenciaId <= 0)
+        throw new ArgumentException("El identificador debe ser mayor que cero.");
+
+    var incidencia = await _incidenciaRepository.ObtenerPorIdAsync(incidenciaId);
+
+    if (incidencia is null)
+        throw new ArgumentException("La incidencia no existe.");
+
+    var historial = await _incidenciaRepository.ObtenerHistorialAsync(incidenciaId);
+
+    return historial.Select(h => new HistorialIncidenciaRespuestaDto
+    {
+        Id = h.Id,
+        IncidenciaId = h.IncidenciaId,
+        NombreUsuario = $"{h.Usuario.Nombre} {h.Usuario.Apellido}",
+        Accion = h.Accion,
+        Comentario = h.Comentario,
+        EstadoAnterior = h.EstadoAnterior,
+        EstadoNuevo = h.EstadoNuevo,
+        FechaRegistro = h.FechaRegistro
+    });
+}
+
     private static IncidenciaRespuestaDto MapearIncidencia(Incidencia incidencia)
     {
         return new IncidenciaRespuestaDto

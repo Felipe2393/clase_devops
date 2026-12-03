@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ITSM - Gestión de Servicios TI</title>
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -21,7 +22,14 @@
             padding: 22px 30px;
         }
 
-        header h1 { margin: 0 0 6px; }
+        header h1 {
+            margin: 0 0 6px;
+        }
+
+        header p {
+            margin-bottom: 0;
+            color: #dbeafe;
+        }
 
         main {
             max-width: 1200px;
@@ -43,11 +51,24 @@
             box-shadow: 0 2px 8px #0000000d;
         }
 
-        .card h3 { margin: 0 0 12px; color: #475569; }
-        .number { font-size: 30px; font-weight: bold; }
+        .card h3 {
+            margin: 0 0 12px;
+            color: #475569;
+        }
 
-        section { margin-bottom: 22px; }
-        h2 { margin-top: 0; }
+        .number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+
+        section {
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
 
         button {
             background: #2563eb;
@@ -57,10 +78,95 @@
             border-radius: 6px;
             cursor: pointer;
             margin-bottom: 15px;
+            font-weight: bold;
         }
 
-        button:hover { background: #1d4ed8; }
-        .table-container { overflow-x: auto; }
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .formulario {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .formulario h3 {
+            margin-top: 0;
+            color: #172554;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .campo-completo {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            background: white;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #93c5fd;
+            border-color: #2563eb;
+        }
+
+        .form-actions {
+            margin-top: 16px;
+        }
+
+        .form-actions button {
+            margin-bottom: 0;
+        }
+
+        #resultadoIncidencia {
+            margin-bottom: 0;
+            font-weight: bold;
+        }
+
+        .mensaje-exito {
+            color: #166534;
+        }
+
+        .mensaje-error {
+            color: #b91c1c;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
 
         table {
             width: 100%;
@@ -74,7 +180,9 @@
             border-bottom: 1px solid #e2e8f0;
         }
 
-        th { background: #f8fafc; }
+        th {
+            background: #f8fafc;
+        }
 
         .status {
             color: #166534;
@@ -84,7 +192,29 @@
             white-space: nowrap;
         }
 
-        #mensaje { color: #475569; }
+        #mensaje {
+            color: #475569;
+            font-weight: bold;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 20px;
+            }
+
+            main {
+                margin: 20px auto;
+                padding: 0 12px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .campo-completo {
+                grid-column: auto;
+            }
+        }
     </style>
 </head>
 <body>
@@ -119,7 +249,76 @@
 
     <section>
         <h2>Gestión de incidencias</h2>
-        <button onclick="cargarIncidencias()">Actualizar incidencias</button>
+
+        <div class="formulario">
+            <h3>Registrar nueva incidencia</h3>
+
+            <form id="formIncidencia">
+                <div class="form-grid">
+                    <div class="campo campo-completo">
+                        <label for="titulo">Título</label>
+                        <input type="text" id="titulo" maxlength="150" required>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="descripcion">Descripción</label>
+                        <textarea id="descripcion" rows="3" required></textarea>
+                    </div>
+
+                    <div class="campo">
+                        <label for="tipo">Tipo</label>
+                        <select id="tipo" required>
+                            <option value="Incidencia">Incidencia</option>
+                            <option value="Solicitud">Solicitud</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="prioridad">Prioridad</label>
+                        <select id="prioridad" required>
+                            <option value="Baja">Baja</option>
+                            <option value="Media">Media</option>
+                            <option value="Alta" selected>Alta</option>
+                            <option value="Crítica">Crítica</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="solicitanteId">Solicitante</label>
+                        <select id="solicitanteId" required>
+                            <option value="">Cargando usuarios...</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="categoriaId">Categoría</label>
+                        <select id="categoriaId" required>
+                            <option value="">Cargando categorías...</option>
+                        </select>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="activoId">Activo relacionado (opcional)</label>
+                        <select id="activoId">
+                            <option value="">Sin activo relacionado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="btnRegistrar">
+                        Registrar incidencia
+                    </button>
+                </div>
+
+                <p id="resultadoIncidencia" role="status"></p>
+            </form>
+        </div>
+
+        <button type="button" onclick="cargarIncidencias()">
+            Actualizar incidencias
+        </button>
+
         <div class="table-container">
             <table>
                 <thead>
@@ -129,6 +328,7 @@
                         <th>Prioridad</th>
                         <th>Estado</th>
                         <th>Técnico</th>
+                        <th>Acciones</th>
                     </tr>
                 </thead>
                 <tbody id="tablaIncidencias"></tbody>
@@ -138,7 +338,11 @@
 
     <section>
         <h2>Inventario de activos</h2>
-        <button onclick="cargarActivos()">Actualizar activos</button>
+
+        <button type="button" onclick="cargarActivos()">
+            Actualizar activos
+        </button>
+
         <div class="table-container">
             <table>
                 <thead>
@@ -158,7 +362,11 @@
 
     <section>
         <h2>Gestión de mantenimientos</h2>
-        <button onclick="cargarMantenimientos()">Actualizar mantenimientos</button>
+
+        <button type="button" onclick="cargarMantenimientos()">
+            Actualizar mantenimientos
+        </button>
+
         <div class="table-container">
             <table>
                 <thead>
@@ -180,53 +388,281 @@
 </main>
 
 <script>
-    async function cargarIncidencias() {
+    let usuariosPanel = [];
+
+    function escaparHTML(valor) {
+        return String(valor ?? '').replace(/[&<>"']/g, caracter => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        })[caracter]);
+    }
+
+    async function obtenerJSON(url) {
+        const respuesta = await fetch(url);
+
+        if (!respuesta.ok) {
+            throw new Error(`Error HTTP ${respuesta.status} al consultar ${url}`);
+        }
+
+        return await respuesta.json();
+    }
+
+    function mostrarMensaje(texto, tipo) {
+        const elemento = document.getElementById('resultadoIncidencia');
+        elemento.textContent = texto;
+        elemento.className = tipo === 'error' ? 'mensaje-error' : 'mensaje-exito';
+    }
+
+    async function cargarCatalogos() {
+        const solicitante = document.getElementById('solicitanteId');
+        const categoria = document.getElementById('categoriaId');
+        const activo = document.getElementById('activoId');
+
         try {
-            const respuesta = await fetch('/api/incidencias');
-            if (!respuesta.ok) throw new Error('Error al consultar incidencias');
+            const [usuarios, categorias, activos] = await Promise.all([
+                obtenerJSON('/api/usuarios'),
+                obtenerJSON('/api/categorias'),
+                obtenerJSON('/api/activos')
+            ]);
 
-            const datos = await respuesta.json();
+            const usuariosActivos = usuarios.filter(u => u.activo);
 
-            document.getElementById('totalIncidencias').textContent = datos.length;
-            document.getElementById('incidenciasAbiertas').textContent =
-                datos.filter(i => i.estado === 'Abierto').length;
+            usuariosPanel = usuariosActivos;
 
-            document.getElementById('tablaIncidencias').innerHTML =
-                datos.map(i => `
-                    <tr>
-                        <td>${i.codigo}</td>
-                        <td>${i.titulo}</td>
-                        <td>${i.prioridad}</td>
-                        <td>${i.estado}</td>
-                        <td>${i.nombreTecnico || 'Sin asignar'}</td>
-                    </tr>
+            solicitante.innerHTML =
+                '<option value="">Seleccione un solicitante</option>' +
+                usuariosActivos.map(u => `
+                    <option value="${u.id}">
+                        ${escaparHTML(u.nombre)} ${escaparHTML(u.apellido)} (${escaparHTML(u.nombreRol)})
+                    </option>
                 `).join('');
 
-            document.getElementById('mensaje').textContent =
-                'Incidencias cargadas correctamente.';
+            const categoriasActivas = categorias.filter(c => c.activo);
+
+            categoria.innerHTML =
+                '<option value="">Seleccione una categoría</option>' +
+                categoriasActivas.map(c => `
+                    <option value="${c.id}">${escaparHTML(c.nombre)}</option>
+                `).join('');
+
+            activo.innerHTML =
+                '<option value="">Sin activo relacionado</option>' +
+                activos.map(a => `
+                    <option value="${a.id}">
+                        ${escaparHTML(a.codigoInventario)} - ${escaparHTML(a.marca)} ${escaparHTML(a.modelo)}
+                    </option>
+                `).join('');
+
+            if (usuariosActivos.length === 0) {
+                solicitante.innerHTML = '<option value="">No hay usuarios activos</option>';
+            }
+
+            if (categoriasActivas.length === 0) {
+                categoria.innerHTML = '<option value="">No hay categorías activas</option>';
+            }
         } catch (error) {
-            document.getElementById('mensaje').textContent = error.message;
+            solicitante.innerHTML = '<option value="">Error al cargar usuarios</option>';
+            categoria.innerHTML = '<option value="">Error al cargar categorías</option>';
+            mostrarMensaje(error.message, 'error');
         }
     }
 
+async function cargarIncidencias() {
+    try {
+        const datos = await obtenerJSON('/api/incidencias');
+
+        document.getElementById('totalIncidencias').textContent = datos.length;
+
+        document.getElementById('incidenciasAbiertas').textContent =
+            datos.filter(i => i.estado === 'Abierto').length;
+
+        document.getElementById('tablaIncidencias').innerHTML =
+            datos.map(i => {
+                let opcionesEstado = '';
+
+                if (i.estado === 'Asignado') {
+                    opcionesEstado = '<option value="En proceso">Iniciar atención</option>';
+                } else if (i.estado === 'En proceso') {
+                    opcionesEstado = '<option value="Resuelto">Resolver</option>';
+                } else if (i.estado === 'Resuelto') {
+                    opcionesEstado = '<option value="Cerrado">Cerrar</option>';
+                }
+
+                const tecnicos = usuariosPanel
+                    .filter(u => u.activo && u.rolId === 2)
+                    .map(u => `
+                        <option value="${u.id}" ${i.tecnicoId === u.id ? 'selected' : ''}>
+                            ${escaparHTML(u.nombre)} ${escaparHTML(u.apellido)}
+                        </option>
+                    `).join('');
+
+                return `
+                    <tr>
+                        <td>${escaparHTML(i.codigo)}</td>
+                        <td>${escaparHTML(i.titulo)}</td>
+                        <td>${escaparHTML(i.prioridad)}</td>
+                        <td>${escaparHTML(i.estado)}</td>
+                        <td>${escaparHTML(i.nombreTecnico || 'Sin asignar')}</td>
+                        <td>
+                            ${i.estado === 'Abierto' || i.estado === 'Asignado' ? `
+                                <select id="tecnico-${i.id}">
+                                    <option value="">Seleccionar técnico</option>
+                                    ${tecnicos}
+                                </select>
+                                <button type="button" onclick="asignarTecnico(${i.id})">
+                                    Asignar
+                                </button>
+                            ` : ''}
+
+                            ${opcionesEstado ? `
+                                <select id="estado-${i.id}">
+                                    ${opcionesEstado}
+                                </select>
+                                <button type="button" onclick="cambiarEstado(${i.id}, ${i.tecnicoId})">
+                                    Actualizar
+                                </button>
+                            ` : ''}
+                            <button type="button" onclick="verHistorial(${i.id})">
+                                Ver historial
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+        document.getElementById('mensaje').textContent =
+            'Incidencias cargadas correctamente.';
+    } catch (error) {
+        document.getElementById('mensaje').textContent = error.message;
+    }
+}
+
+
+async function verHistorial(incidenciaId) {
+    try {
+        const historial = await obtenerJSON(`/api/incidencias/${incidenciaId}/historial`);
+
+        if (historial.length === 0) {
+            alert('Esta incidencia todavía no tiene movimientos registrados.');
+            return;
+        }
+
+        const detalle = historial.map(h => `
+${h.estadoAnterior || 'Inicio'} → ${h.estadoNuevo || 'Sin estado'}
+Usuario: ${h.nombreUsuario}
+Acción: ${h.accion}
+Comentario: ${h.comentario || 'Sin comentario'}
+Fecha: ${new Date(h.fechaRegistro).toLocaleString('es-PE')}
+        `.trim()).join('\n\n------------------------------\n\n');
+
+        alert(`HISTORIAL DE INCIDENCIA\n\n${detalle}`);
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+
+async function asignarTecnico(incidenciaId) {
+    const selector = document.getElementById(`tecnico-${incidenciaId}`);
+    const tecnicoId = Number(selector.value);
+
+    if (!tecnicoId) {
+        alert('Seleccione un técnico antes de asignar.');
+        return;
+    }
+
+    try {
+        const respuesta = await fetch(`/api/incidencias/${incidenciaId}/asignar`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                tecnicoId: tecnicoId
+            })
+        });
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(resultado.mensaje || 'No se pudo asignar el técnico.');
+        }
+
+        alert(`Incidencia ${resultado.codigo} asignada correctamente.`);
+        await cargarIncidencias();
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+async function cambiarEstado(incidenciaId, tecnicoAsignadoId) {
+    const selector = document.getElementById(`estado-${incidenciaId}`);
+    const nuevoEstado = selector.value;
+    const usuarioId = tecnicoAsignadoId;
+
+    if (!usuarioId) {
+        alert('No hay un técnico activo para registrar el cambio.');
+        return;
+    }
+
+    let solucion = null;
+
+    if (nuevoEstado === 'Resuelto') {
+        solucion = prompt('Describa la solución aplicada:');
+
+        if (!solucion || !solucion.trim()) {
+            alert('Debe registrar la solución para resolver la incidencia.');
+            return;
+        }
+    }
+
+    const comentario = prompt('Comentario del cambio (opcional):') || '';
+
+    try {
+        const respuesta = await fetch(`/api/incidencias/${incidenciaId}/estado`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                estado: nuevoEstado,
+                usuarioId: usuarioId,
+                comentario: comentario,
+                solucion: solucion
+            })
+        });
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+            throw new Error(resultado.mensaje || 'No se pudo actualizar el estado.');
+        }
+
+        alert(`Incidencia ${resultado.codigo}: estado actualizado a ${resultado.estado}.`);
+        await cargarIncidencias();
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
     async function cargarActivos() {
         try {
-            const respuesta = await fetch('/api/activos');
-            if (!respuesta.ok) throw new Error('Error al consultar activos');
-
-            const datos = await respuesta.json();
+            const datos = await obtenerJSON('/api/activos');
 
             document.getElementById('totalActivos').textContent = datos.length;
 
             document.getElementById('tablaActivos').innerHTML =
                 datos.map(a => `
                     <tr>
-                        <td>${a.codigoInventario}</td>
-                        <td>${a.tipo}</td>
-                        <td>${a.marca}</td>
-                        <td>${a.modelo}</td>
-                        <td><span class="status">${a.estado}</span></td>
-                        <td>${a.nombreUsuarioResponsable || 'Sin asignar'}</td>
+                        <td>${escaparHTML(a.codigoInventario)}</td>
+                        <td>${escaparHTML(a.tipo)}</td>
+                        <td>${escaparHTML(a.marca)}</td>
+                        <td>${escaparHTML(a.modelo)}</td>
+                        <td><span class="status">${escaparHTML(a.estado)}</span></td>
+                        <td>${escaparHTML(a.nombreUsuarioResponsable || 'Sin asignar')}</td>
                     </tr>
                 `).join('');
         } catch (error) {
@@ -236,22 +672,19 @@
 
     async function cargarMantenimientos() {
         try {
-            const respuesta = await fetch('/api/mantenimientos');
-            if (!respuesta.ok) throw new Error('Error al consultar mantenimientos');
-
-            const datos = await respuesta.json();
+            const datos = await obtenerJSON('/api/mantenimientos');
 
             document.getElementById('totalMantenimientos').textContent = datos.length;
 
             document.getElementById('tablaMantenimientos').innerHTML =
                 datos.map(m => `
                     <tr>
-                        <td>${m.codigoInventario}</td>
-                        <td>${m.tipo}</td>
-                        <td>${m.descripcion}</td>
+                        <td>${escaparHTML(m.codigoInventario)}</td>
+                        <td>${escaparHTML(m.tipo)}</td>
+                        <td>${escaparHTML(m.descripcion)}</td>
                         <td>${new Date(m.fechaProgramada).toLocaleString('es-PE')}</td>
-                        <td><span class="status">${m.estado}</span></td>
-                        <td>${m.responsable || 'Sin asignar'}</td>
+                        <td><span class="status">${escaparHTML(m.estado)}</span></td>
+                        <td>${escaparHTML(m.responsable || 'Sin asignar')}</td>
                     </tr>
                 `).join('');
         } catch (error) {
@@ -259,13 +692,73 @@
         }
     }
 
-    async function inicializar() {
-        await Promise.all([
-            cargarIncidencias(),
-            cargarActivos(),
-            cargarMantenimientos()
-        ]);
+    async function registrarIncidencia(evento) {
+        evento.preventDefault();
+
+        const boton = document.getElementById('btnRegistrar');
+        boton.disabled = true;
+        boton.textContent = 'Registrando...';
+
+        try {
+            const activoSeleccionado = document.getElementById('activoId').value;
+
+            const incidencia = {
+                titulo: document.getElementById('titulo').value.trim(),
+                descripcion: document.getElementById('descripcion').value.trim(),
+                tipo: document.getElementById('tipo').value,
+                prioridad: document.getElementById('prioridad').value,
+                solicitanteId: Number(document.getElementById('solicitanteId').value),
+                categoriaId: Number(document.getElementById('categoriaId').value),
+                activoId: activoSeleccionado ? Number(activoSeleccionado) : null
+            };
+
+            if (!incidencia.solicitanteId || !incidencia.categoriaId) {
+                throw new Error('Seleccione un solicitante y una categoría.');
+            }
+
+            const respuesta = await fetch('/api/incidencias', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(incidencia)
+            });
+
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(resultado.mensaje || 'No se pudo registrar la incidencia.');
+            }
+
+            document.getElementById('formIncidencia').reset();
+
+            mostrarMensaje(
+                `Incidencia ${resultado.codigo} registrada correctamente.`,
+                'exito'
+            );
+
+            await cargarIncidencias();
+            await cargarCatalogos();
+        } catch (error) {
+            mostrarMensaje(error.message, 'error');
+        } finally {
+            boton.disabled = false;
+            boton.textContent = 'Registrar incidencia';
+        }
     }
+
+    document.getElementById('formIncidencia')
+        .addEventListener('submit', registrarIncidencia);
+
+async function inicializar() {
+    await cargarCatalogos();
+
+    await Promise.all([
+        cargarIncidencias(),
+        cargarActivos(),
+        cargarMantenimientos()
+    ]);
+}
 
     inicializar();
 </script>

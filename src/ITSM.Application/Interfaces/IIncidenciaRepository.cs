@@ -21,4 +21,6 @@ public interface IIncidenciaRepository
     Task ActualizarAsync(Incidencia incidencia);
 
     Task AgregarHistorialAsync(HistorialIncidencia historial);
+
+    Task<IEnumerable<HistorialIncidencia>> ObtenerHistorialAsync(int incidenciaId);
 }

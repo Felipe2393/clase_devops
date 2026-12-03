@@ -101,4 +101,22 @@ public class IncidenciasController : ControllerBase
             return BadRequest(new { mensaje = ex.Message });
         }
     }
+
+    [HttpGet("{id:int}/historial")]
+public async Task<ActionResult<IEnumerable<HistorialIncidenciaRespuestaDto>>> ObtenerHistorial(int id)
+{
+    try
+    {
+        var historial = await _incidenciaService.ObtenerHistorialAsync(id);
+
+        return Ok(historial);
+    }
+    catch (ArgumentException ex)
+    {
+        if (ex.Message == "La incidencia no existe.")
+            return NotFound(new { mensaje = ex.Message });
+
+        return BadRequest(new { mensaje = ex.Message });
+    }
+}
 }

@@ -81,4 +81,14 @@ public class IncidenciaRepository : IIncidenciaRepository
         await _context.HistorialIncidencias.AddAsync(historial);
         await _context.SaveChangesAsync();
     }
+
+    public async Task<IEnumerable<HistorialIncidencia>> ObtenerHistorialAsync(int incidenciaId)
+{
+    return await _context.HistorialIncidencias
+        .AsNoTracking()
+        .Include(h => h.Usuario)
+        .Where(h => h.IncidenciaId == incidenciaId)
+        .OrderByDescending(h => h.FechaRegistro)
+        .ToListAsync();
+}
 }
