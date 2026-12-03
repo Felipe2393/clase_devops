@@ -4,6 +4,7 @@ using ITSM.Application.Services;
 using ITSM.Infrastructure.Persistence;
 using ITSM.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
+using Prometheus;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -37,6 +38,9 @@ app.UseHttpsRedirection();
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
+app.UseHttpMetrics();
+
 app.MapControllers();
+app.MapMetrics();
 
 app.Run();

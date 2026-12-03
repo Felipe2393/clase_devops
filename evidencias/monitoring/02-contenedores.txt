@@ -1,0 +1,5 @@
+NAME              IMAGE                    COMMAND                  SERVICE      CREATED          STATUS                 PORTS
+itsm-api          itsm-api:1.0             "dotnet ITSM.API.dll"    api          33 minutes ago   Up 33 minutes          0.0.0.0:5000->8080/tcp, [::]:5000->8080/tcp
+itsm-grafana      grafana/grafana:11.5.2   "/run.sh"                grafana      32 minutes ago   Up 32 minutes          0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+itsm-postgres     postgres:17              "docker-entrypoint.s…"   postgres     25 hours ago     Up 3 hours (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+itsm-prometheus   prom/prometheus:v3.2.1   "/bin/prometheus --c…"   prometheus   32 minutes ago   Up 32 minutes          0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
