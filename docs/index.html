@@ -5,10 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Plataforma de Gestión de Servicios TI y Activos Tecnológicos con implementación de prácticas DevOps.">
+    <meta name="theme-color" content="#0f172a">
     <title>ITSM | Gestión de Servicios TI</title>
     <style>
         * {
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -20,33 +25,44 @@
         }
 
         header {
-            background: #0f172a;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
             color: white;
-            padding: 55px 20px;
+            padding: 65px 20px;
             text-align: center;
         }
 
         header h1 {
-            font-size: 36px;
+            font-size: 40px;
             margin: 0 0 12px;
         }
 
         header p {
-            max-width: 800px;
+            max-width: 850px;
             margin: auto;
             color: #cbd5e1;
             font-size: 18px;
         }
 
+        .header-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.12);
+            color: #bfdbfe;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
         main {
-            max-width: 1050px;
+            max-width: 1100px;
             margin: 35px auto;
             padding: 0 20px;
         }
 
         section {
             background: white;
-            padding: 25px;
+            padding: 28px;
             margin-bottom: 22px;
             border-radius: 12px;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
@@ -67,6 +83,7 @@
             background: #eff6ff;
             padding: 18px;
             border-radius: 9px;
+            border-left: 4px solid #2563eb;
         }
 
         .item h3 {
@@ -89,9 +106,36 @@
             font-size: 14px;
         }
 
+        .demo-section {
+            text-align: center;
+            background: linear-gradient(135deg, #dbeafe, #eff6ff);
+            border: 1px solid #bfdbfe;
+        }
+
+        .demo-section h2 {
+            color: #1e40af;
+        }
+
+        .demo-button {
+            display: inline-block;
+            background: #1d4ed8;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            margin: 12px 5px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .demo-button:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+        }
+
         .links a {
             display: inline-block;
-            margin: 5px 10px 5px 0;
+            margin: 5px 15px 5px 0;
             color: #1d4ed8;
             font-weight: bold;
             text-decoration: none;
@@ -99,6 +143,12 @@
 
         .links a:hover {
             text-decoration: underline;
+        }
+
+        .notice {
+            color: #475569;
+            font-size: 13px;
+            margin-bottom: 0;
         }
 
         footer {
@@ -112,12 +162,39 @@
         footer p {
             margin: 5px;
         }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 45px 18px;
+            }
+
+            header h1 {
+                font-size: 30px;
+            }
+
+            header p {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 20px;
+            }
+
+            .demo-button {
+                display: block;
+                margin: 15px 0;
+            }
+        }
     </style>
 </head>
 <body>
     <header>
+        <span class="header-label">PROYECTO INDIVIDUAL · DIPLOMA DEVOPS ENGINEER</span>
         <h1>Plataforma ITSM</h1>
-        <p>Gestión de Servicios TI y Activos Tecnológicos con Implementación de Prácticas DevOps en Microsoft Azure</p>
+        <p>
+            Gestión de Servicios TI y Activos Tecnológicos con
+            Implementación de Prácticas DevOps en Microsoft Azure
+        </p>
     </header>
 
     <main>
@@ -129,6 +206,11 @@
                 organización y seguimiento de los servicios de TI mediante una solución
                 desarrollada con tecnologías modernas y prácticas DevOps.
             </p>
+            <p>
+                La propuesta responde a la necesidad de contar con un sistema centralizado
+                para registrar solicitudes, asignar responsables, realizar seguimiento
+                y mantener información organizada de los recursos tecnológicos.
+            </p>
         </section>
 
         <section>
@@ -136,7 +218,7 @@
             <div class="grid">
                 <div class="item">
                     <h3>Gestión de incidencias</h3>
-                    <p>Registro, consulta, prioridad, asignación y seguimiento de solicitudes.</p>
+                    <p>Registro, consulta, prioridad, asignación y seguimiento de solicitudes de soporte.</p>
                 </div>
                 <div class="item">
                     <h3>Usuarios y categorías</h3>
@@ -148,9 +230,24 @@
                 </div>
                 <div class="item">
                     <h3>Activos tecnológicos</h3>
-                    <p>Registro y consulta de equipos, características y responsables.</p>
+                    <p>Registro y consulta de equipos, características, ubicación y responsables.</p>
                 </div>
             </div>
+        </section>
+
+        <section class="demo-section">
+            <h2>Demostración interactiva de la plataforma</h2>
+            <p>
+                Explora el panel principal, consulta incidencias, revisa los activos
+                tecnológicos y conoce las categorías de soporte.
+            </p>
+            <a class="demo-button" href="demo.html">
+                Abrir demostración ITSM
+            </a>
+            <p class="notice">
+                Demostración académica con datos ficticios. No está conectada
+                a la base de datos ni modifica registros reales.
+            </p>
         </section>
 
         <section>
@@ -188,10 +285,10 @@
         <section>
             <h2>Repositorio y evidencias</h2>
             <div class="links">
-                <a href="https://github.com/Felipe2393/clase_devops">Ver repositorio en GitHub</a>
-                <a href="https://github.com/Felipe2393/clase_devops/actions">Ver automatizaciones CI/CD</a>
-                <a href="https://github.com/Felipe2393/clase_devops/tree/main/docs">Consultar documentación</a>
-                <a href="https://github.com/Felipe2393/clase_devops/tree/main/evidencias">Consultar evidencias</a>
+                <a href="https://github.com/Felipe2393/clase_devops" target="_blank" rel="noopener noreferrer">Ver repositorio en GitHub</a>
+                <a href="https://github.com/Felipe2393/clase_devops/actions" target="_blank" rel="noopener noreferrer">Ver automatizaciones CI/CD</a>
+                <a href="https://github.com/Felipe2393/clase_devops/tree/main/docs" target="_blank" rel="noopener noreferrer">Consultar documentación</a>
+                <a href="https://github.com/Felipe2393/clase_devops/tree/main/evidencias" target="_blank" rel="noopener noreferrer">Consultar evidencias</a>
             </div>
         </section>
     </main>
@@ -199,6 +296,7 @@
     <footer>
         <p>Proyecto individual - Diploma DevOps Engineer</p>
         <p>Plataforma de Gestión de Servicios TI y Activos Tecnológicos</p>
+        <p>Implementación académica</p>
     </footer>
 </body>
 </html>

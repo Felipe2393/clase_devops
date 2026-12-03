@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITSM | Demostración de la plataforma</title>
+<style>
+:root {
+    --primary: #1d4ed8;
+    --dark: #172033;
+    --sidebar: #111827;
+    --bg: #f1f5f9;
+    --white: #ffffff;
+    --text: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --green: #15803d;
+    --orange: #c2410c;
+    --red: #b91c1c;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+    width: 245px;
+    background: var(--sidebar);
+    color: white;
+    padding: 25px 16px;
+    flex-shrink: 0;
+}
+.brand { font-size: 23px; font-weight: bold; margin-bottom: 8px; }
+.brand span { color: #60a5fa; }
+.subtitle { font-size: 12px; color: #94a3b8; margin-bottom: 35px; }
+.nav-label {
+    color: #94a3b8;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin: 22px 10px 10px;
+}
+.nav-btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: 0;
+    background: transparent;
+    color: #cbd5e1;
+    text-align: left;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 4px 0;
+}
+.nav-btn:hover, .nav-btn.active {
+    background: #26364e;
+    color: white;
+}
+.main { flex: 1; min-width: 0; }
+.topbar {
+    background: white;
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+.topbar strong { color: var(--dark); }
+.demo-tag {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+.content { padding: 28px; max-width: 1450px; margin: auto; }
+h1 { font-size: 25px; color: var(--dark); margin: 0 0 8px; }
+.description { color: var(--muted); margin: 0 0 25px; font-size: 14px; }
+.notice {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+    border-radius: 8px;
+    padding: 13px 16px;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 25px;
+}
+.stat, .panel, .category {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+.stat { padding: 20px; }
+.stat-label { font-size: 13px; color: var(--muted); }
+.stat-number { font-size: 30px; font-weight: bold; color: var(--dark); margin-top: 10px; }
+.stat-detail { font-size: 12px; color: var(--muted); margin-top: 5px; }
+.panel { padding: 20px; margin-bottom: 22px; }
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.panel-heading h2 { font-size: 17px; color: var(--dark); margin: 0; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+input, select {
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 10px 12px;
+    font-size: 13px;
+    background: white;
+    color: var(--text);
+}
+input { min-width: 210px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+    text-align: left;
+    color: var(--muted);
+    background: #f8fafc;
+    padding: 13px 10px;
+    font-weight: 600;
+}
+td { padding: 14px 10px; border-top: 1px solid var(--border); }
+.status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: bold;
+    background: #e2e8f0;
+    color: #334155;
+}
+.status.open { background: #fee2e2; color: var(--red); }
+.status.progress { background: #ffedd5; color: var(--orange); }
+.status.closed { background: #dcfce7; color: var(--green); }
+.status.available { background: #dcfce7; color: var(--green); }
+.status.assigned { background: #dbeafe; color: #1d4ed8; }
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+.category { padding: 20px; }
+.category-icon { font-size: 25px; margin-bottom: 12px; }
+.category h3 { margin: 0 0 7px; font-size: 15px; color: var(--dark); }
+.category p { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.5; }
+.section { display: none; }
+.section.active { display: block; }
+.footer { color: var(--muted); font-size: 12px; text-align: center; padding: 20px; }
+.empty { text-align: center; color: var(--muted); padding: 25px; }
+@media(max-width: 950px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .category-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width: 650px) {
+    .layout { display: block; }
+    .sidebar { width: 100%; padding: 15px; }
+    .subtitle { margin-bottom: 12px; }
+    .nav-label { display: none; }
+    .nav-btn { display: inline-block; width: auto; padding: 10px; }
+    .topbar { padding: 14px; }
+    .content { padding: 17px; }
+    .stats { gap: 10px; }
+    .stat { padding: 14px; }
+    .stat-number { font-size: 24px; }
+    .category-grid { grid-template-columns: 1fr; }
+    .table-wrap { overflow-x: auto; }
+    table { min-width: 650px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">ITSM<span>.</span></div>
+        <div class="subtitle">Gestión de Servicios TI</div>
+
+        <div class="nav-label">Menú principal</div>
+        <button class="nav-btn active" data-page="dashboard">▦ &nbsp; Panel principal</button>
+        <button class="nav-btn" data-page="incidents">▤ &nbsp; Incidencias</button>
+        <button class="nav-btn" data-page="assets">▣ &nbsp; Activos tecnológicos</button>
+        <button class="nav-btn" data-page="categories">▧ &nbsp; Categorías</button>
+
+        <div class="nav-label">Proyecto</div>
+        <button class="nav-btn" onclick="window.open('https://github.com/Felipe2393/clase_devops','_blank')">⌘ &nbsp; Repositorio GitHub</button>
+        <button class="nav-btn" onclick="window.open('https://github.com/Felipe2393/clase_devops/actions','_blank')">⚙ &nbsp; GitHub Actions</button>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <strong>Plataforma de Gestión de Servicios TI</strong>
+            <span class="demo-tag">DEMOSTRACIÓN</span>
+        </header>
+
+        <div class="content">
+            <div class="notice">
+                Esta es una demostración académica con datos ficticios. No está conectada a la base de datos ni modifica registros reales.
+            </div>
+
+            <section id="dashboard" class="section active">
+                <h1>Panel principal</h1>
+                <p class="description">Resumen general de la gestión de servicios y activos tecnológicos.</p>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-label">Total de incidencias</div>
+                        <div class="stat-number" id="totalIncidents">5</div>
+                        <div class="stat-detail">Registros de demostración</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Incidencias abiertas</div>
+                        <div class="stat-number" id="openIncidents">2</div>
+                        <div class="stat-detail">Pendientes de atención</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">En proceso</div>
+                        <div class="stat-number" id="progressIncidents">1</div>
+                        <div class="stat-detail">En atención técnica</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-label">Activos registrados</div>
+                        <div class="stat-number" id="totalAssets">4</div>
+                        <div class="stat-detail">Inventario de ejemplo</div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>Incidencias recientes</h2>
+                        <button class="nav-btn" style="background:#1d4ed8;color:white;width:auto" onclick="showPage('incidents')">Ver incidencias →</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Código</th><th>Título</th><th>Prioridad</th><th>Estado</th></tr>
+                            </thead>
+                            <tbody id="recentIncidents"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>Inventario tecnológico</h2>
+                        <button class="nav-btn" style="background:#1d4ed8;color:white;width:auto" onclick="showPage('assets')">Ver activos →</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Código</th><th>Tipo</th><th>Equipo</th><th>Estado</th></tr>
+                            </thead>
+                            <tbody id="recentAssets"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="incidents" class="section">
+                <h1>Gestión de incidencias</h1>
+                <p class="description">Consulta y seguimiento de solicitudes de soporte técnico.</p>
+                <div class="panel">
+                    <div class="panel-heading"><h2>Listado de incidencias</h2></div>
+                    <div class="controls">
+                        <input id="incidentSearch" type="search" placeholder="Buscar por código o título">
+                        <select id="incidentStatus">
+                            <option value="">Todos los estados</option>
+                            <option>Abierto</option>
+                            <option>Asignado</option>
+                            <option>En proceso</option>
+                            <option>Resuelto</option>
+                            <option>Cerrado</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Código</th><th>Título</th><th>Categoría</th><th>Prioridad</th><th>Estado</th><th>Fecha</th></tr>
+                            </thead>
+                            <tbody id="incidentRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="assets" class="section">
+                <h1>Activos tecnológicos</h1>
+                <p class="description">Inventario de equipos y recursos tecnológicos registrados.</p>
+                <div class="panel">
+                    <div class="panel-heading"><h2>Inventario de activos</h2></div>
+                    <div class="controls">
+                        <input id="assetSearch" type="search" placeholder="Buscar código, marca o modelo">
+                        <select id="assetStatus">
+                            <option value="">Todos los estados</option>
+                            <option>Disponible</option>
+                            <option>Asignado</option>
+                            <option>En mantenimiento</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Código</th><th>Tipo</th><th>Marca</th><th>Modelo</th><th>Ubicación</th><th>Estado</th></tr>
+                            </thead>
+                            <tbody id="assetRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="categories" class="section">
+                <h1>Categorías de soporte</h1>
+                <p class="description">Clasificación de solicitudes para facilitar su atención y seguimiento.</p>
+                <div class="category-grid">
+                    <div class="category">
+                        <div class="category-icon">💻</div>
+                        <h3>Hardware</h3>
+                        <p>Equipos, laptops, impresoras y componentes físicos.</p>
+                    </div>
+                    <div class="category">
+                        <div class="category-icon">🖥️</div>
+                        <h3>Software</h3>
+                        <p>Aplicaciones, sistemas operativos y errores de programas.</p>
+                    </div>
+                    <div class="category">
+                        <div class="category-icon">🌐</div>
+                        <h3>Redes y conectividad</h3>
+                        <p>Internet, redes internas y acceso a servicios.</p>
+                    </div>
+                    <div class="category">
+                        <div class="category-icon">✉️</div>
+                        <h3>Correo y comunicación</h3>
+                        <p>Correo electrónico y herramientas de comunicación.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <footer class="footer">
+            Proyecto académico ITSM · Implementación DevOps · Microsoft Azure
+        </footer>
+    </main>
+</div>
+
+<script>
+const incidents = [
+    {code:"INC-DEMO-001",title:"Equipo no enciende",category:"Hardware",priority:"Alta",status:"Cerrado",date:"02/12/2026"},
+    {code:"INC-DEMO-002",title:"Error al iniciar aplicación",category:"Software",priority:"Media",status:"En proceso",date:"02/12/2026"},
+    {code:"INC-DEMO-003",title:"Problemas de conexión a red",category:"Redes y conectividad",priority:"Alta",status:"Abierto",date:"01/12/2026"},
+    {code:"INC-DEMO-004",title:"Configuración de correo",category:"Correo y comunicación",priority:"Baja",status:"Asignado",date:"01/12/2026"},
+    {code:"INC-DEMO-005",title:"Instalación de software",category:"Software",priority:"Media",status:"Abierto",date:"30/11/2026"}
+];
+
+const assets = [
+    {code:"ACT-DEMO-001",type:"Laptop",brand:"Dell",model:"Latitude 5420",location:"Oficina de TI",status:"Disponible"},
+    {code:"ACT-DEMO-002",type:"Laptop",brand:"HP",model:"ProBook 450",location:"Administración",status:"Asignado"},
+    {code:"ACT-DEMO-003",type:"Impresora",brand:"HP",model:"LaserJet Pro",location:"Oficina central",status:"Disponible"},
+    {code:"ACT-DEMO-004",type:"Desktop",brand:"Lenovo",model:"ThinkCentre",location:"Soporte TI",status:"En mantenimiento"}
+];
+
+function statusClass(status) {
+    if (status === "Abierto") return "open";
+    if (status === "En proceso" || status === "En mantenimiento") return "progress";
+    if (status === "Cerrado" || status === "Disponible") return "closed";
+    if (status === "Asignado") return "assigned";
+    return "";
+}
+
+function badge(status) {
+    return `<span class="status ${statusClass(status)}">${status}</span>`;
+}
+
+function showPage(page) {
+    document.querySelectorAll(".section").forEach(section => section.classList.remove("active"));
+    document.getElementById(page).classList.add("active");
+    document.querySelectorAll("[data-page]").forEach(button => {
+        button.classList.toggle("active", button.dataset.page === page);
+    });
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+    button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+function renderIncidents() {
+    const search = document.getElementById("incidentSearch").value.toLowerCase();
+    const status = document.getElementById("incidentStatus").value;
+    const filtered = incidents.filter(item =>
+        (item.code.toLowerCase().includes(search) || item.title.toLowerCase().includes(search)) &&
+        (!status || item.status === status)
+    );
+
+    document.getElementById("incidentRows").innerHTML = filtered.length
+        ? filtered.map(item => `<tr>
+            <td><strong>${item.code}</strong></td>
+            <td>${item.title}</td>
+            <td>${item.category}</td>
+            <td>${item.priority}</td>
+            <td>${badge(item.status)}</td>
+            <td>${item.date}</td>
+        </tr>`).join("")
+        : '<tr><td colspan="6" class="empty">No se encontraron incidencias.</td></tr>';
+}
+
+function renderAssets() {
+    const search = document.getElementById("assetSearch").value.toLowerCase();
+    const status = document.getElementById("assetStatus").value;
+    const filtered = assets.filter(item =>
+        [item.code,item.brand,item.model,item.type].some(value => value.toLowerCase().includes(search)) &&
+        (!status || item.status === status)
+    );
+
+    document.getElementById("assetRows").innerHTML = filtered.length
+        ? filtered.map(item => `<tr>
+            <td><strong>${item.code}</strong></td>
+            <td>${item.type}</td>
+            <td>${item.brand}</td>
+            <td>${item.model}</td>
+            <td>${item.location}</td>
+            <td>${badge(item.status)}</td>
+        </tr>`).join("")
+        : '<tr><td colspan="6" class="empty">No se encontraron activos.</td></tr>';
+}
+
+function renderDashboard() {
+    document.getElementById("totalIncidents").textContent = incidents.length;
+    document.getElementById("openIncidents").textContent = incidents.filter(item => item.status === "Abierto").length;
+    document.getElementById("progressIncidents").textContent = incidents.filter(item => item.status === "En proceso").length;
+    document.getElementById("totalAssets").textContent = assets.length;
+
+    document.getElementById("recentIncidents").innerHTML = incidents.slice(0,3).map(item => `
+        <tr><td><strong>${item.code}</strong></td><td>${item.title}</td><td>${item.priority}</td><td>${badge(item.status)}</td></tr>
+    `).join("");
+
+    document.getElementById("recentAssets").innerHTML = assets.slice(0,3).map(item => `
+        <tr><td><strong>${item.code}</strong></td><td>${item.type}</td><td>${item.brand} ${item.model}</td><td>${badge(item.status)}</td></tr>
+    `).join("");
+}
+
+document.getElementById("incidentSearch").addEventListener("input", renderIncidents);
+document.getElementById("incidentStatus").addEventListener("change", renderIncidents);
+document.getElementById("assetSearch").addEventListener("input", renderAssets);
+document.getElementById("assetStatus").addEventListener("change", renderAssets);
+
+renderDashboard();
+renderIncidents();
+renderAssets();
+</script>
+</body>
+</html>
