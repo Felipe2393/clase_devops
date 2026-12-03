@@ -1,6 +1,14 @@
+
 GitHub Actions - ITSM - Integracion Continua
+
 Ejecucion: #13
 Commit: b78a2f1
 Rama: main
 Resultado: Completed successfully
 URL: https://github.com/Felipe2393/clase_devops/actions/runs/47014872579
+
+Ejecucion: #14
+Commit: b482c12
+Rama: main
+Resultado: Completed successfully
+URL: https://github.com/Felipe2393/clase_devops/actions/runs/47015060323
