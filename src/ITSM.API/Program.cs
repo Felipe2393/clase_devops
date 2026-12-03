@@ -21,12 +21,14 @@ builder.Services.AddScoped<ICategoriaService, CategoriaService>();
 builder.Services.AddScoped<PasswordHashService>();
 builder.Services.AddScoped<IIncidenciaService, IncidenciaService>();
 builder.Services.AddScoped<IActivoService, ActivoService>();
+builder.Services.AddScoped<IMantenimientoService, MantenimientoService>();
 
 // Repositorios
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
 builder.Services.AddScoped<IIncidenciaRepository, IncidenciaRepository>();
 builder.Services.AddScoped<IActivoRepository, ActivoRepository>();
+builder.Services.AddScoped<IMantenimientoRepository, MantenimientoRepository>();
 
 var app = builder.Build();
 

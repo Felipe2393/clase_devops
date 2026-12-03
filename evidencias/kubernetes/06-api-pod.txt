@@ -1,0 +1,2 @@
+NAME                        READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+itsm-api-59bd9cbb5b-8qvqn   1/1     Running   0          85s   10.244.0.5   minikube   <none>           <none>

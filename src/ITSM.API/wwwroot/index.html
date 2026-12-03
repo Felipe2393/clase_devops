@@ -24,7 +24,7 @@
         header h1 { margin: 0 0 6px; }
 
         main {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 30px auto;
             padding: 0 20px;
         }
@@ -47,7 +47,6 @@
         .number { font-size: 30px; font-weight: bold; }
 
         section { margin-bottom: 22px; }
-
         h2 { margin-top: 0; }
 
         button {
@@ -61,13 +60,12 @@
         }
 
         button:hover { background: #1d4ed8; }
-
         .table-container { overflow-x: auto; }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 600px;
+            min-width: 650px;
         }
 
         th, td {
@@ -83,6 +81,7 @@
             background: #dcfce7;
             padding: 5px 9px;
             border-radius: 12px;
+            white-space: nowrap;
         }
 
         #mensaje { color: #475569; }
@@ -92,7 +91,7 @@
 
 <header>
     <h1>ITSM - Gestión de Servicios TI</h1>
-    <p>Plataforma de gestión de incidencias y activos tecnológicos</p>
+    <p>Plataforma de gestión de incidencias, activos tecnológicos y mantenimientos</p>
 </header>
 
 <main>
@@ -110,6 +109,11 @@
         <div class="card">
             <h3>Incidencias abiertas</h3>
             <div class="number" id="incidenciasAbiertas">-</div>
+        </div>
+
+        <div class="card">
+            <h3>Total de mantenimientos</h3>
+            <div class="number" id="totalMantenimientos">-</div>
         </div>
     </div>
 
@@ -148,6 +152,26 @@
                     </tr>
                 </thead>
                 <tbody id="tablaActivos"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>Gestión de mantenimientos</h2>
+        <button onclick="cargarMantenimientos()">Actualizar mantenimientos</button>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Activo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                        <th>Fecha programada</th>
+                        <th>Estado</th>
+                        <th>Responsable</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaMantenimientos"></tbody>
             </table>
         </div>
     </section>
@@ -205,14 +229,42 @@
                         <td>${a.nombreUsuarioResponsable || 'Sin asignar'}</td>
                     </tr>
                 `).join('');
+        } catch (error) {
+            document.getElementById('mensaje').textContent = error.message;
+        }
+    }
 
+    async function cargarMantenimientos() {
+        try {
+            const respuesta = await fetch('/api/mantenimientos');
+            if (!respuesta.ok) throw new Error('Error al consultar mantenimientos');
+
+            const datos = await respuesta.json();
+
+            document.getElementById('totalMantenimientos').textContent = datos.length;
+
+            document.getElementById('tablaMantenimientos').innerHTML =
+                datos.map(m => `
+                    <tr>
+                        <td>${m.codigoInventario}</td>
+                        <td>${m.tipo}</td>
+                        <td>${m.descripcion}</td>
+                        <td>${new Date(m.fechaProgramada).toLocaleString('es-PE')}</td>
+                        <td><span class="status">${m.estado}</span></td>
+                        <td>${m.responsable || 'Sin asignar'}</td>
+                    </tr>
+                `).join('');
         } catch (error) {
             document.getElementById('mensaje').textContent = error.message;
         }
     }
 
     async function inicializar() {
-        await Promise.all([cargarIncidencias(), cargarActivos()]);
+        await Promise.all([
+            cargarIncidencias(),
+            cargarActivos(),
+            cargarMantenimientos()
+        ]);
     }
 
     inicializar();
