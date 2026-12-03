@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ITSM.API/ITSM.API.csproj" />
+    <Project Path="src/ITSM.Application/ITSM.Application.csproj" />
+    <Project Path="src/ITSM.Domain/ITSM.Domain.csproj" />
+    <Project Path="src/ITSM.Infrastructure/ITSM.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ITSM.Tests/ITSM.Tests.csproj" />
+  </Folder>
+</Solution>

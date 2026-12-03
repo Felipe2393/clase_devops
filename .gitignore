@@ -1,0 +1,25 @@
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Compilación .NET
+**/bin/
+**/obj/
+
+# Configuración local de herramientas
+.vscode/
+.vs/
+*.user
+*.suo
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan

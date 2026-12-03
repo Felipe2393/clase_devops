@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITSM - Gestión de Servicios TI</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 30px;
+        }
+
+        header h1 { margin: 0 0 6px; }
+
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card, section {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+
+        .card h3 { margin: 0 0 12px; color: #475569; }
+        .number { font-size: 30px; font-weight: bold; }
+
+        section { margin-bottom: 22px; }
+
+        h2 { margin-top: 0; }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: 0;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        button:hover { background: #1d4ed8; }
+
+        .table-container { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th { background: #f8fafc; }
+
+        .status {
+            color: #166534;
+            background: #dcfce7;
+            padding: 5px 9px;
+            border-radius: 12px;
+        }
+
+        #mensaje { color: #475569; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ITSM - Gestión de Servicios TI</h1>
+    <p>Plataforma de gestión de incidencias y activos tecnológicos</p>
+</header>
+
+<main>
+    <div class="cards">
+        <div class="card">
+            <h3>Total de incidencias</h3>
+            <div class="number" id="totalIncidencias">-</div>
+        </div>
+
+        <div class="card">
+            <h3>Total de activos</h3>
+            <div class="number" id="totalActivos">-</div>
+        </div>
+
+        <div class="card">
+            <h3>Incidencias abiertas</h3>
+            <div class="number" id="incidenciasAbiertas">-</div>
+        </div>
+    </div>
+
+    <section>
+        <h2>Gestión de incidencias</h2>
+        <button onclick="cargarIncidencias()">Actualizar incidencias</button>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Título</th>
+                        <th>Prioridad</th>
+                        <th>Estado</th>
+                        <th>Técnico</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaIncidencias"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>Inventario de activos</h2>
+        <button onclick="cargarActivos()">Actualizar activos</button>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Tipo</th>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Estado</th>
+                        <th>Responsable</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaActivos"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <p id="mensaje">Conectando con la API...</p>
+</main>
+
+<script>
+    async function cargarIncidencias() {
+        try {
+            const respuesta = await fetch('/api/incidencias');
+            if (!respuesta.ok) throw new Error('Error al consultar incidencias');
+
+            const datos = await respuesta.json();
+
+            document.getElementById('totalIncidencias').textContent = datos.length;
+            document.getElementById('incidenciasAbiertas').textContent =
+                datos.filter(i => i.estado === 'Abierto').length;
+
+            document.getElementById('tablaIncidencias').innerHTML =
+                datos.map(i => `
+                    <tr>
+                        <td>${i.codigo}</td>
+                        <td>${i.titulo}</td>
+                        <td>${i.prioridad}</td>
+                        <td>${i.estado}</td>
+                        <td>${i.nombreTecnico || 'Sin asignar'}</td>
+                    </tr>
+                `).join('');
+
+            document.getElementById('mensaje').textContent =
+                'Incidencias cargadas correctamente.';
+        } catch (error) {
+            document.getElementById('mensaje').textContent = error.message;
+        }
+    }
+
+    async function cargarActivos() {
+        try {
+            const respuesta = await fetch('/api/activos');
+            if (!respuesta.ok) throw new Error('Error al consultar activos');
+
+            const datos = await respuesta.json();
+
+            document.getElementById('totalActivos').textContent = datos.length;
+
+            document.getElementById('tablaActivos').innerHTML =
+                datos.map(a => `
+                    <tr>
+                        <td>${a.codigoInventario}</td>
+                        <td>${a.tipo}</td>
+                        <td>${a.marca}</td>
+                        <td>${a.modelo}</td>
+                        <td><span class="status">${a.estado}</span></td>
+                        <td>${a.nombreUsuarioResponsable || 'Sin asignar'}</td>
+                    </tr>
+                `).join('');
+
+        } catch (error) {
+            document.getElementById('mensaje').textContent = error.message;
+        }
+    }
+
+    async function inicializar() {
+        await Promise.all([cargarIncidencias(), cargarActivos()]);
+    }
+
+    inicializar();
+</script>
+
+</body>
+</html>

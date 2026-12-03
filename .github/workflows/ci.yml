@@ -1,0 +1,36 @@
+
+name: ITSM - Integracion Continua
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    name: Build y pruebas automatizadas
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restaurar dependencias
+        run: dotnet restore ITSM.slnx
+
+      - name: Compilar solucion
+        run: dotnet build ITSM.slnx --configuration Release --no-restore
+
+      - name: Ejecutar pruebas automatizadas
+        run: dotnet test ITSM.slnx --configuration Release --no-build --logger "console;verbosity=normal"

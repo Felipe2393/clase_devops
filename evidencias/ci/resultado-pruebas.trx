@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="dc8d06ff-a376-48ad-bf3d-72154a6be296" name="@DESKTOP-C7NM6EU 2026-12-02 20:13:28" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-02T20:13:28.2673790-05:00" queuing="2026-12-02T20:13:28.2673790-05:00" start="2026-12-02T20:13:27.0704406-05:00" finish="2026-12-02T20:13:28.2768849-05:00" />
+  <TestSettings name="default" id="7edc16f9-932f-4518-8d05-d5835f983396">
+    <Deployment runDeploymentRoot="_DESKTOP-C7NM6EU_2026-12-02_20_13_28" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="0da154f3-cd85-470c-985c-0eb2b53acaed" testId="0d152172-4f39-38e9-5bac-f0538b9ea2ba" testName="ITSM.Tests.IncidenciaTests.NuevaIncidencia_DebeIniciarEnEstadoAbierto" computerName="DESKTOP-C7NM6EU" duration="00:00:00.0058013" startTime="2026-12-02T20:13:28.0307300-05:00" endTime="2026-12-02T20:13:28.0473763-05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0da154f3-cd85-470c-985c-0eb2b53acaed" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="ITSM.Tests.IncidenciaTests.NuevaIncidencia_DebeIniciarEnEstadoAbierto" storage="/home/freyes/devops-proyecto/tests/itsm.tests/bin/release/net10.0/itsm.tests.dll" id="0d152172-4f39-38e9-5bac-f0538b9ea2ba">
+      <Execution id="0da154f3-cd85-470c-985c-0eb2b53acaed" />
+      <TestMethod codeBase="/home/freyes/devops-proyecto/tests/ITSM.Tests/bin/Release/net10.0/ITSM.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="ITSM.Tests.IncidenciaTests" name="NuevaIncidencia_DebeIniciarEnEstadoAbierto" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="0d152172-4f39-38e9-5bac-f0538b9ea2ba" executionId="0da154f3-cd85-470c-985c-0eb2b53acaed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.12]   Discovering: ITSM.Tests
+[xUnit.net 00:00:00.18]   Discovered:  ITSM.Tests
+[xUnit.net 00:00:00.21]   Starting:    ITSM.Tests
+[xUnit.net 00:00:00.29]   Finished:    ITSM.Tests
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

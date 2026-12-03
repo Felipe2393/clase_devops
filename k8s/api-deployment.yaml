@@ -1,0 +1,35 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: itsm-api
+  namespace: default
+  labels:
+    app: itsm-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: itsm-api
+  template:
+    metadata:
+      labels:
+        app: itsm-api
+    spec:
+      containers:
+        - name: itsm-api
+          image: itsm-api:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://+:8080"
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: itsm-db-secret
+                  key: POSTGRES_PASSWORD
+            - name: ConnectionStrings__DefaultConnection
+              value: "Host=host.minikube.internal;Port=5432;Database=itsm_db;Username=itsm_user;Password=$(POSTGRES_PASSWORD)"
