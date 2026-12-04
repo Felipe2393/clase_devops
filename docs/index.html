@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Plataforma de Gestión de Servicios TI y Activos Tecnológicos con implementación de prácticas DevOps.">
+    <meta name="description" content="Proyecto individual: Plataforma de Gestión de Servicios TI y Activos Tecnológicos con implementación DevOps en Microsoft Azure.">
     <meta name="theme-color" content="#0f172a">
-    <title>ITSM | Gestión de Servicios TI</title>
+    <title>ITSM | Plataforma de Gestión de Servicios TI</title>
+
     <style>
         * {
             box-sizing: border-box;
@@ -133,9 +134,22 @@
             transform: translateY(-2px);
         }
 
+        .azure-button {
+            background: #047857;
+        }
+
+        .azure-button:hover {
+            background: #065f46;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 22px;
+        }
+
         .links a {
             display: inline-block;
-            margin: 5px 15px 5px 0;
             color: #1d4ed8;
             font-weight: bold;
             text-decoration: none;
@@ -149,6 +163,14 @@
             color: #475569;
             font-size: 13px;
             margin-bottom: 0;
+        }
+
+        .status-list {
+            padding-left: 20px;
+        }
+
+        .status-list li {
+            margin-bottom: 9px;
         }
 
         footer {
@@ -187,71 +209,178 @@
         }
     </style>
 </head>
+
 <body>
     <header>
-        <span class="header-label">PROYECTO INDIVIDUAL · DIPLOMA DEVOPS ENGINEER</span>
+        <span class="header-label">
+            PROYECTO INDIVIDUAL · DIPLOMA DEVOPS ENGINEER
+        </span>
+
         <h1>Plataforma ITSM</h1>
+
         <p>
-            Gestión de Servicios TI y Activos Tecnológicos con
-            Implementación de Prácticas DevOps en Microsoft Azure
+            Plataforma de Gestión de Servicios TI y Activos Tecnológicos
+            con Implementación DevOps en Microsoft Azure
         </p>
     </header>
 
     <main>
+
         <section>
             <h2>Descripción del proyecto</h2>
+
             <p>
-                Plataforma orientada a centralizar la gestión de incidencias de soporte técnico
-                y el inventario de activos tecnológicos. Busca mejorar la trazabilidad,
-                organización y seguimiento de los servicios de TI mediante una solución
-                desarrollada con tecnologías modernas y prácticas DevOps.
+                El proyecto consiste en el desarrollo e implementación de una
+                plataforma de gestión de servicios de tecnologías de información
+                (ITSM), orientada a centralizar las solicitudes de soporte técnico,
+                administrar incidencias y controlar el inventario de activos
+                tecnológicos.
             </p>
+
             <p>
-                La propuesta responde a la necesidad de contar con un sistema centralizado
-                para registrar solicitudes, asignar responsables, realizar seguimiento
-                y mantener información organizada de los recursos tecnológicos.
+                La solución responde a la necesidad de organizar la atención de
+                requerimientos que tradicionalmente se reciben mediante llamadas,
+                correos electrónicos y mensajería instantánea. Permite registrar
+                solicitudes, asignar responsables, realizar seguimiento y mantener
+                trazabilidad de las actividades.
+            </p>
+
+            <p>
+                La implementación integra prácticas DevOps, contenedores,
+                automatización de integración continua, orquestación local,
+                infraestructura como código y servicios de Microsoft Azure.
             </p>
         </section>
 
         <section>
+            <h2>Objetivo y alcance</h2>
+
+            <p>
+                Implementar una plataforma centralizada que mejore la organización,
+                trazabilidad y seguimiento de los servicios de soporte de TI,
+                incorporando prácticas DevOps durante el desarrollo, validación
+                y despliegue de la solución.
+            </p>
+
+            <div class="grid">
+                <div class="item">
+                    <h3>Gestión de soporte</h3>
+                    <p>
+                        Centralización del registro, clasificación, asignación
+                        y seguimiento de incidencias.
+                    </p>
+                </div>
+
+                <div class="item">
+                    <h3>Control de activos</h3>
+                    <p>
+                        Registro de equipos, características, ubicación,
+                        disponibilidad y responsables.
+                    </p>
+                </div>
+
+                <div class="item">
+                    <h3>Mantenimientos</h3>
+                    <p>
+                        Programación y seguimiento de mantenimientos preventivos
+                        y correctivos de los activos tecnológicos.
+                    </p>
+                </div>
+
+                <div class="item">
+                    <h3>Trazabilidad</h3>
+                    <p>
+                        Conservación del historial de cambios y seguimiento
+                        de las actividades realizadas.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section>
             <h2>Funcionalidades implementadas</h2>
+
             <div class="grid">
                 <div class="item">
                     <h3>Gestión de incidencias</h3>
-                    <p>Registro, consulta, prioridad, asignación y seguimiento de solicitudes de soporte.</p>
+                    <p>
+                        Registro, consulta, prioridad, asignación de técnicos,
+                        actualización de estados y seguimiento de solicitudes.
+                    </p>
                 </div>
+
                 <div class="item">
                     <h3>Usuarios y categorías</h3>
-                    <p>Administración de usuarios, roles y clasificación de incidencias.</p>
+                    <p>
+                        Administración de usuarios, roles y categorías
+                        para clasificar las solicitudes de soporte.
+                    </p>
                 </div>
+
                 <div class="item">
-                    <h3>Historial</h3>
-                    <p>Trazabilidad de cambios de estado y movimientos de las incidencias.</p>
+                    <h3>Historial de incidencias</h3>
+                    <p>
+                        Registro de cambios de estado y trazabilidad
+                        de las actividades realizadas sobre cada incidencia.
+                    </p>
                 </div>
+
                 <div class="item">
                     <h3>Activos tecnológicos</h3>
-                    <p>Registro y consulta de equipos, características, ubicación y responsables.</p>
+                    <p>
+                        Registro y consulta de equipos, características,
+                        ubicación, estado y responsables.
+                    </p>
+                </div>
+
+                <div class="item">
+                    <h3>Mantenimientos</h3>
+                    <p>
+                        Registro, programación y seguimiento de actividades
+                        de mantenimiento de los activos.
+                    </p>
+                </div>
+
+                <div class="item">
+                    <h3>Indicadores y monitoreo</h3>
+                    <p>
+                        Consulta de indicadores de la aplicación y recopilación
+                        de métricas mediante Prometheus y Grafana.
+                    </p>
                 </div>
             </div>
         </section>
 
         <section class="demo-section">
-            <h2>Demostración interactiva de la plataforma</h2>
+            <h2>Acceso a la plataforma</h2>
+
             <p>
-                Explora el panel principal, consulta incidencias, revisa los activos
-                tecnológicos y conoce las categorías de soporte.
+                Explora la aplicación desplegada en Azure o consulta la
+                demostración académica de la solución.
             </p>
-            <a class="demo-button" href="demo.html">
-                Abrir demostración ITSM
+
+            <a
+                class="demo-button azure-button"
+                href="https://itsm-api.agreeablegrass-64b558d5.centralus.azurecontainerapps.io/"
+                target="_blank"
+                rel="noopener noreferrer">
+                Abrir aplicación ITSM en Azure
             </a>
+
+            <a class="demo-button" href="demo.html">
+                Abrir demostración interactiva
+            </a>
+
             <p class="notice">
-                Demostración académica con datos ficticios. No está conectada
-                a la base de datos ni modifica registros reales.
+                La aplicación de Azure utiliza los servicios desplegados.
+                La demostración interactiva es una presentación académica
+                independiente con datos de ejemplo y no modifica registros reales.
             </p>
         </section>
 
         <section>
             <h2>Arquitectura y tecnologías</h2>
+
             <div class="technologies">
                 <span class="tag">.NET 10</span>
                 <span class="tag">ASP.NET Core Web API</span>
@@ -265,38 +394,173 @@
                 <span class="tag">Terraform</span>
                 <span class="tag">GitHub Actions</span>
                 <span class="tag">Microsoft Azure</span>
+                <span class="tag">Azure Container Apps</span>
+                <span class="tag">Azure Container Registry</span>
+                <span class="tag">Prometheus</span>
+                <span class="tag">Grafana</span>
+                <span class="tag">GitHub Pages</span>
             </div>
         </section>
 
         <section>
             <h2>Implementación DevOps</h2>
+
+            <div class="grid">
+                <div class="item">
+                    <h3>Integración continua</h3>
+                    <p>
+                        GitHub Actions automatiza la restauración de dependencias,
+                        compilación de la solución y ejecución de pruebas
+                        automatizadas.
+                    </p>
+                </div>
+
+                <div class="item">
+                    <h3>Contenedorización</h3>
+                    <p>
+                        Docker y Docker Compose permiten ejecutar la API
+                        y los servicios asociados en el entorno local.
+                    </p>
+                </div>
+
+                <div class="item">
+                    <h3>Orquestación</h3>
+                    <p>
+                        Se realizaron pruebas de despliegue y administración
+                        de recursos en Kubernetes mediante Minikube.
+                    </p>
+                </div>
+
+                <div class="item">
+                    <h3>Infraestructura como código</h3>
+                    <p>
+                        Terraform define y valida recursos seleccionados
+                        de la infraestructura de Microsoft Azure.
+                    </p>
+                </div>
+
+                <div class="item">
+                    <h3>Despliegue en Azure</h3>
+                    <p>
+                        La API está desplegada en Azure Container Apps
+                        y utiliza una base de datos PostgreSQL Flexible Server.
+                    </p>
+                </div>
+
+                <div class="item">
+                    <h3>Monitoreo</h3>
+                    <p>
+                        Prometheus recopila métricas de la aplicación
+                        y Grafana permite visualizar indicadores y paneles.
+                    </p>
+                </div>
+            </div>
+
             <p>
-                El proyecto incorpora integración continua con GitHub Actions para restaurar
-                dependencias, compilar la solución y ejecutar pruebas automatizadas.
-                La aplicación también se ejecuta en contenedores Docker y cuenta con
-                despliegue local en Kubernetes mediante Minikube.
+                La publicación de la documentación en GitHub Pages se realiza
+                mediante un flujo automatizado independiente. El flujo de
+                integración continua de la API y la publicación de la documentación
+                son procesos diferenciados.
             </p>
-            <p>
-                La infraestructura objetivo de Microsoft Azure está definida mediante
-                Terraform y validada. No se declara un despliegue productivo en Azure.
+
+            <p class="notice">
+                El despliegue de la API en Azure está realizado. Terraform
+                se ha utilizado para definir y validar recursos seleccionados;
+                no se afirma que todos los servicios desplegados estén
+                administrados mediante Terraform. Kubernetes se validó
+                en el entorno local con Minikube.
             </p>
         </section>
 
         <section>
-            <h2>Repositorio y evidencias</h2>
+            <h2>Estado de implementación</h2>
+
+            <ul class="status-list">
+                <li>
+                    API desarrollada y ejecutándose en contenedores Docker.
+                </li>
+                <li>
+                    Base de datos PostgreSQL configurada y con información
+                    de prueba.
+                </li>
+                <li>
+                    Aplicación desplegada en Microsoft Azure Container Apps.
+                </li>
+                <li>
+                    Integración continua y pruebas automatizadas ejecutadas
+                    mediante GitHub Actions.
+                </li>
+                <li>
+                    Despliegue local en Kubernetes mediante Minikube validado.
+                </li>
+                <li>
+                    Infraestructura Terraform formateada y validada.
+                </li>
+                <li>
+                    Recopilación de métricas con Prometheus y visualización
+                    mediante Grafana.
+                </li>
+                <li>
+                    Documentación y evidencias publicadas en el repositorio.
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Repositorio, documentación y evidencias</h2>
+
+            <p>
+                Consulta el código fuente, los procesos de automatización,
+                los documentos técnicos y las evidencias de implementación
+                del proyecto.
+            </p>
+
             <div class="links">
-                <a href="https://github.com/Felipe2393/clase_devops" target="_blank" rel="noopener noreferrer">Ver repositorio en GitHub</a>
-                <a href="https://github.com/Felipe2393/clase_devops/actions" target="_blank" rel="noopener noreferrer">Ver automatizaciones CI/CD</a>
-                <a href="https://github.com/Felipe2393/clase_devops/tree/main/docs" target="_blank" rel="noopener noreferrer">Consultar documentación</a>
-                <a href="https://github.com/Felipe2393/clase_devops/tree/main/evidencias" target="_blank" rel="noopener noreferrer">Consultar evidencias</a>
+                <a
+                    href="https://github.com/Felipe2393/clase_devops"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Ver repositorio en GitHub
+                </a>
+
+                <a
+                    href="https://github.com/Felipe2393/clase_devops/actions"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Ver GitHub Actions
+                </a>
+
+                <a
+                    href="https://github.com/Felipe2393/clase_devops/tree/main/docs"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Consultar documentación
+                </a>
+
+                <a
+                    href="https://github.com/Felipe2393/clase_devops/tree/main/evidencias"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Consultar evidencias
+                </a>
+
+                <a
+                    href="https://github.com/Felipe2393/clase_devops/tree/main/terraform"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Consultar Terraform
+                </a>
             </div>
         </section>
+
     </main>
 
     <footer>
         <p>Proyecto individual - Diploma DevOps Engineer</p>
-        <p>Plataforma de Gestión de Servicios TI y Activos Tecnológicos</p>
-        <p>Implementación académica</p>
+        <p>
+            Plataforma de Gestión de Servicios TI y Activos Tecnológicos
+        </p>
+        <p>Implementación académica - Microsoft Azure</p>
     </footer>
 </body>
 </html>
