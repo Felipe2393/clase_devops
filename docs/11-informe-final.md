@@ -20,11 +20,13 @@ La solución implementada utiliza ASP.NET Core Web API con C# y .NET 10, Postgre
 
 Desde el enfoque DevOps, se implementó la contenerización mediante Docker y Docker Compose, la ejecución local sobre Kubernetes mediante Minikube, un flujo de integración continua con GitHub Actions y monitoreo técnico con Prometheus y Grafana. Asimismo, se definió infraestructura como código con Terraform y se validó su configuración.
 
-La infraestructura de Azure quedó en la etapa de planificación y validación de Terraform. No se aprovisionaron recursos en Azure ni se realizó un despliegue en la nube, debido a las restricciones de la suscripción y a la decisión de evitar compromisos de pago.
+La solución fue desplegada en Microsoft Azure mediante Azure Container Apps, utilizando una imagen de la API almacenada en Azure Container Registry (ACR). La persistencia de datos se configuró en Azure Database for PostgreSQL Flexible Server. Se verificó la disponibilidad de la aplicación mediante solicitudes HTTP y se comprobó la conexión con la base de datos en la nube.
 
-Los resultados demuestran la ejecución local de los componentes principales, la compilación satisfactoria de la solución, una prueba automatizada aprobada y la ejecución exitosa de los workflows de GitHub Actions.
+Desde el enfoque DevOps, se implementó la contenerización con Docker y Docker Compose, se validó la ejecución local de Kubernetes mediante Minikube, se configuró un flujo de integración continua con GitHub Actions y se incorporó monitoreo técnico mediante Prometheus y Grafana. También se preparó y validó la configuración de Terraform. Su estado contempla recursos de Azure, aunque la administración de la Container App no está integrada en Terraform.
 
-**Palabras clave:** DevOps, ITSM, Help Desk, gestión de activos, Docker, Kubernetes, Terraform, Microsoft Azure, CI/CD, Prometheus y Grafana.
+Los resultados demuestran la ejecución de los módulos funcionales de incidencias, activos y mantenimientos, el despliegue cloud de la API, la persistencia en PostgreSQL, la compilación satisfactoria de la solución, las pruebas automatizadas y la ejecución exitosa de los workflows de GitHub Actions. La integración continua implementada no realiza por sí misma el despliegue automático de la API en Azure.
+
+Palabras clave: DevOps, ITSM, Help Desk, gestión de activos, Docker, Kubernetes, Terraform, Microsoft Azure, Azure Container Apps, PostgreSQL, CI/CD, Prometheus y Grafana.
 
 ---
 
@@ -790,7 +792,7 @@ Ubicación: `.github/workflows/` y `evidencias/ci/`.
 
 Se incluye la configuración de Prometheus, la documentación del monitoreo y la captura del dashboard de Grafana.
 
-Ubicación: `monitoring/`, `docs/10-monitoreo-prometheus-grafana.md` y `evidencias/monitoring/`.
+Ubicación: `monitoring/`, `docs/10-monitoreo-prometheus-grafana.md`, `evidencias/monitoring/` y `evidencias/azure/03-dashboard-registros-anterior.png` (captura del dashboard).
 
 ## Anexo H. Pruebas de aplicación
 
