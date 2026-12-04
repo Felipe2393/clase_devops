@@ -1,5 +1,4 @@
-
-name: ITSM - Integracion Continua
+name: ITSM - Integracion Continua y Seguridad
 
 on:
   push:
@@ -11,6 +10,9 @@ on:
       - main
       - master
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build-and-test:
@@ -34,3 +36,28 @@ jobs:
 
       - name: Ejecutar pruebas automatizadas
         run: dotnet test ITSM.slnx --configuration Release --no-build --logger "console;verbosity=normal"
+
+  security-scan:
+    name: Analisis de seguridad
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Analizar vulnerabilidades con Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,misconfig,secret
+          severity: HIGH,CRITICAL
+          exit-code: '0'
+          format: table
+
+      - name: Analizar Terraform con Checkov
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: terraform
+          quiet: true
+          soft_fail: true
