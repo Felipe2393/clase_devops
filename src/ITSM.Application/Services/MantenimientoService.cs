@@ -1,4 +1,4 @@
-
+using ITSM.Application.DTOs.Activos;
 using ITSM.Application.DTOs.Mantenimientos;
 using ITSM.Application.Interfaces;
 using ITSM.Domain.Entities;
@@ -8,6 +8,7 @@ namespace ITSM.Application.Services;
 public class MantenimientoService : IMantenimientoService
 {
     private readonly IMantenimientoRepository _repository;
+    private readonly IActivoService _activoService;
 
     private static readonly string[] EstadosPermitidos =
     {
@@ -23,9 +24,12 @@ public class MantenimientoService : IMantenimientoService
         "Correctivo"
     };
 
-    public MantenimientoService(IMantenimientoRepository repository)
+    public MantenimientoService(
+        IMantenimientoRepository repository,
+        IActivoService activoService)
     {
         _repository = repository;
+        _activoService = activoService;
     }
 
     public async Task<MantenimientoRespuestaDto> CrearAsync(
@@ -38,7 +42,9 @@ public class MantenimientoService : IMantenimientoService
         }
 
         if (string.IsNullOrWhiteSpace(dto.Tipo) ||
-            !TiposPermitidos.Contains(dto.Tipo.Trim(), StringComparer.OrdinalIgnoreCase))
+            !TiposPermitidos.Contains(
+                dto.Tipo.Trim(),
+                StringComparer.OrdinalIgnoreCase))
         {
             throw new ArgumentException(
                 "El tipo debe ser Preventivo o Correctivo.");
@@ -61,7 +67,9 @@ public class MantenimientoService : IMantenimientoService
             ActivoId = dto.ActivoId,
             Tipo = dto.Tipo.Trim(),
             Descripcion = dto.Descripcion.Trim(),
-            FechaProgramada = dto.FechaProgramada,
+            FechaProgramada = DateTime.SpecifyKind(
+                dto.FechaProgramada.AddHours(5),
+                DateTimeKind.Utc),
             Estado = "Pendiente",
             Responsable = dto.Responsable?.Trim(),
             Observaciones = dto.Observaciones?.Trim()
@@ -75,10 +83,10 @@ public class MantenimientoService : IMantenimientoService
         return Mapear(registrado!);
     }
 
-    public async Task<IEnumerable<MantenimientoRespuestaDto>> ObtenerTodosAsync()
+    public async Task<IEnumerable<MantenimientoRespuestaDto>>
+        ObtenerTodosAsync()
     {
         var mantenimientos = await _repository.ObtenerTodosAsync();
-
         return mantenimientos.Select(Mapear);
     }
 
@@ -101,6 +109,12 @@ public class MantenimientoService : IMantenimientoService
         if (mantenimiento is null)
             return null;
 
+        if (dto.UsuarioId <= 0)
+        {
+            throw new ArgumentException(
+                "Debe indicar el usuario que realiza la operación.");
+        }
+
         if (string.IsNullOrWhiteSpace(dto.Estado) ||
             !EstadosPermitidos.Contains(
                 dto.Estado.Trim(),
@@ -111,7 +125,9 @@ public class MantenimientoService : IMantenimientoService
         }
 
         var estado = EstadosPermitidos.First(
-            e => e.Equals(dto.Estado.Trim(), StringComparison.OrdinalIgnoreCase));
+            e => e.Equals(
+                dto.Estado.Trim(),
+                StringComparison.OrdinalIgnoreCase));
 
         if (estado == "Realizado" && !dto.FechaRealizacion.HasValue)
         {
@@ -126,15 +142,89 @@ public class MantenimientoService : IMantenimientoService
                 "La fecha de realización no es válida.");
         }
 
+        var activo = await _activoService.ObtenerPorIdAsync(
+            mantenimiento.ActivoId);
+
+        if (activo is null)
+        {
+            throw new ArgumentException(
+                "El activo asociado al mantenimiento no existe.");
+        }
+
+        // Al iniciar el mantenimiento, el activo debe estar disponible
+        // o encontrarse ya en mantenimiento.
+        if (estado == "En proceso")
+        {
+            if (activo.Estado == "Disponible")
+            {
+                await CambiarEstadoActivoAsync(
+                    mantenimiento.ActivoId,
+                    "En mantenimiento",
+                    dto.UsuarioId,
+                    $"Inicio del mantenimiento #{id}: {dto.Observaciones}");
+            }
+            else if (activo.Estado != "En mantenimiento")
+            {
+                throw new ArgumentException(
+                    $"No se puede iniciar el mantenimiento porque el activo está en estado '{activo.Estado}'.");
+            }
+        }
+
+        // Al finalizar, el activo debe estar en mantenimiento
+        // o ya estar disponible.
+        if (estado == "Realizado")
+        {
+            if (activo.Estado == "En mantenimiento")
+            {
+                await CambiarEstadoActivoAsync(
+                    mantenimiento.ActivoId,
+                    "Disponible",
+                    dto.UsuarioId,
+                    $"Finalización del mantenimiento #{id}: {dto.Observaciones}");
+            }
+            else if (activo.Estado != "Disponible")
+            {
+                throw new ArgumentException(
+                    $"No se puede finalizar el mantenimiento porque el activo está en estado '{activo.Estado}'.");
+            }
+        }
+
         mantenimiento.Estado = estado;
         mantenimiento.FechaRealizacion =
-            estado == "Realizado" ? dto.FechaRealizacion : null;
+            estado == "Realizado" && dto.FechaRealizacion.HasValue
+                ? DateTime.SpecifyKind(
+                    dto.FechaRealizacion.Value.AddHours(5),
+                    DateTimeKind.Utc)
+                : null;
+
         mantenimiento.Responsable = dto.Responsable?.Trim();
         mantenimiento.Observaciones = dto.Observaciones?.Trim();
 
         await _repository.ActualizarAsync(mantenimiento);
 
         return Mapear(mantenimiento);
+    }
+
+    private async Task CambiarEstadoActivoAsync(
+        int activoId,
+        string estado,
+        int usuarioId,
+        string comentario)
+    {
+        var resultado = await _activoService.CambiarEstadoAsync(
+            activoId,
+            new ActualizarEstadoActivoDto
+            {
+                Estado = estado,
+                UsuarioId = usuarioId,
+                Comentario = comentario
+            });
+
+        if (resultado is null)
+        {
+            throw new ArgumentException(
+                "No fue posible actualizar el estado del activo.");
+        }
     }
 
     private static MantenimientoRespuestaDto Mapear(
@@ -144,7 +234,8 @@ public class MantenimientoService : IMantenimientoService
         {
             Id = mantenimiento.Id,
             ActivoId = mantenimiento.ActivoId,
-            CodigoInventario = mantenimiento.Activo?.CodigoInventario ?? string.Empty,
+            CodigoInventario =
+                mantenimiento.Activo?.CodigoInventario ?? string.Empty,
             Tipo = mantenimiento.Tipo,
             Descripcion = mantenimiento.Descripcion,
             FechaProgramada = mantenimiento.FechaProgramada,

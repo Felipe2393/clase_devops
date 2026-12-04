@@ -1,4 +1,3 @@
-
 namespace ITSM.Application.DTOs.Mantenimientos;
 
 public class ActualizarMantenimientoDto
@@ -10,4 +9,6 @@ public class ActualizarMantenimientoDto
     public string? Responsable { get; set; }
 
     public string? Observaciones { get; set; }
+
+    public int UsuarioId { get; set; }
 }
